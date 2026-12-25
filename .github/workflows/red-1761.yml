@@ -1,0 +1,11 @@
+name: red-1761
+on:
+  push:
+    branches: [ ci/1761-red ]
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: new test without the fix (expected to fail)
+        run: cargo test -p rmcp --features client,transport-streamable-http-client,transport-streamable-http-client-reqwest --test test_streamable_http_initialize_named_sse_event 2>&1 | tail -60
